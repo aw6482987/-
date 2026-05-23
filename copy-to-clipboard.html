@@ -1,0 +1,17 @@
+<div style="background: #f7f7f7; padding: 15px; border-radius: 5px; border: 1px solid #ccc;">
+  <p id="copy-text">ここにコピーさせたいテキストが入ります</p>
+  <button onclick="copyToClipboard()" style="padding: 10px 20px; background: #419641; color: #fff; border: none; border-radius: 5px; cursor: pointer;">
+    テキストをコピー
+  </button>
+</div>
+
+<script>
+function copyToClipboard() {
+  const text = document.getElementById("copy-text").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("テキストをコピーしました！");
+  }).catch(err => {
+    console.error("コピーに失敗しました", err);
+  });
+}
+</script>
